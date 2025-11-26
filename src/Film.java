@@ -3,16 +3,17 @@ import java.util.List;
 
 public class Film {
     private int id;
+    private static int idcount=1;
     private  String title;
     private String category;
     private double duree;
-    List<Seance> seances;
+    private List<Seance> seances;
 
-    public Film(double duree, String category, int id, String title,List<Seance> seances) {
-        this.duree = duree;
-        this.category = category;
-        this.id = id;
+    public Film(int id, String title, String category, double duree) {
+        this.id = idcount++;
         this.title = title;
+        this.category = category;
+        this.duree = duree;
         this.seances = new ArrayList<>();
     }
     public int getId() {
@@ -59,6 +60,15 @@ public class Film {
         seances.add(s);
 
     }
+
+    public void afficher() {
+        System.out.println("Film ID   : " + id);
+        System.out.println("Titre     : " + title);
+        System.out.println("Catégorie : " + category);
+        System.out.println("Durée     : " + duree + " min");
+    }
+
+
     @Override
     public String toString() {
         return "Film{" +

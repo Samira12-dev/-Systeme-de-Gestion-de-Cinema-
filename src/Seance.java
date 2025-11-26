@@ -3,14 +3,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Seance {
+    private int id;
+    private static int counter=1;
     private Film film;
     private LocalTime horaire;
     private String salle;
     private int maxCapacity;
-    List<Spectateur> spectateurs = new ArrayList<>();
+     private List<Spectateur> spectateurs = new ArrayList<>();
+    private List<Reservation> reservations = new ArrayList<>();
 
-    public Seance(String title,String category, double duree, Film film, LocalTime horaire, String salle, int maxCapacity) {
-        super();
+    public Seance(Film film, LocalTime horaire,String salle, int maxCapacity) {
+        this.id = counter++;
         this.film = film;
         this.horaire = horaire;
         this.salle = salle;
@@ -52,12 +55,22 @@ public class Seance {
     public void addSpectateur(Spectateur sp){
         if(spectateurs.size()<maxCapacity){
             spectateurs.add(sp);
-            System.out.println("Nom de l'enspectateur "+ Spectateur.getnom());
-
         }else {
             System.out.println("La salle est pleine !");
         }
     }
+    public void addReservation(Reservation reserv){
+        reservations.add(reserv);
+    }
+
+    public void afficher() {
+        System.out.println("Séance ID : " + id);
+        film.afficher();
+        System.out.println("Salle     : " + salle);
+        System.out.println("Horaire   : " + horaire);
+        System.out.println("Capacité  : " + maxCapacity);
+    }
+
 
     @Override
     public String toString() {
