@@ -1,47 +1,69 @@
+import java.time.LocalDateTime;
+import java.util.UUID;
+
 public class Ticket {
-private int numeroTicket;
-private double prix;
-private Spectateur spectateur;
-private Seance seance;
 
-public Ticket(int numeroTicket,double prix,Spectateur spectateur,Seance seance){
-    this.numeroTicket = numeroTicket;
-    this.prix = prix;
-    this.spectateur = spectateur;
-    this.seance = seance;
+    private int numeroTicket;
+    private double prix;
+    private Reservation reservation;
+    private LocalDateTime dateEmission;
+    private String paymentMethod;
+    private String qrCode;
 
-}
+    private static int counter = 1;
 
-    public int getNumeroTicket() {
-        return numeroTicket;
+public Ticket(double prix, Reservation reservation, String paymentMethod) {
+        this.numeroTicket = counter++;
+        this.prix = prix;
+        this.reservation = reservation;
+        this.paymentMethod = paymentMethod;
+        this.dateEmission = LocalDateTime.now();
+        this.qrCode = generateQRCode();
     }
 
-    public void setNumeroTicket(int numeroTicket) {
-        this.numeroTicket = numeroTicket;
+    private String generateQRCode() {
+        return UUID.randomUUID().toString();
+    }
+    public int getNumeroTicket() {
+        return numeroTicket;
     }
 
     public double getPrix() {
         return prix;
     }
 
-    public void setPrix(double prix) {
-        this.prix = prix;
+    public Reservation getReservation() {
+        return reservation;
     }
 
-    public Spectateur getSpectateur() {
-        return spectateur;
+    public LocalDateTime getDateEmission() {
+        return dateEmission;
     }
 
-    public void setSpectateur(Spectateur spectateur) {
-        this.spectateur = spectateur;
+    public String getPaymentMethod() {
+        return paymentMethod;
     }
 
-    public Seance getSeance() {
-        return seance;
+    public String getQrCode() {
+        return qrCode;
     }
 
-    public void setSeance(Seance seance) {
-        this.seance = seance;
+
+    public void printTicket() {
+        System.out.println("========== 🎟 TICKET CINÉMA 🎥 ==========");
+        System.out.println("Ticket N°      : " + numeroTicket);
+        System.out.println("Film           : " + reservation.getSeance().getFilm().getTitle());
+        System.out.println("Catégorie      : " + reservation.getSeance().getFilm().getCategory());
+        System.out.println("Durée          : " + reservation.getSeance().getFilm().getDuree() + " min");
+        System.out.println("Salle          : " + reservation.getSeance().getSalle());
+        System.out.println("Horaire        : " + reservation.getSeance().getHoraire());
+        System.out.println("Spectateur     : " + reservation.getSpectateur().getNom());
+        System.out.println("Siège          : " + reservation.getSeatNumber());
+        System.out.println("Prix           : " + prix + " DH");
+        System.out.println("Paiement       : " + paymentMethod);
+        System.out.println("Date émission  : " + dateEmission);
+        System.out.println("QR Code        : " + qrCode);
+        System.out.println("==========================================");
     }
 
     @Override
@@ -49,8 +71,10 @@ public Ticket(int numeroTicket,double prix,Spectateur spectateur,Seance seance){
         return "Ticket{" +
                 "numeroTicket=" + numeroTicket +
                 ", prix=" + prix +
-                ", spectateur=" + spectateur +
-                ", seance=" + seance +
+                ", reservation=" + reservation +
+                ", dateEmission=" + dateEmission +
+                ", paymentMethod='" + paymentMethod + '\'' +
+                ", qrCode='" + qrCode + '\'' +
                 '}';
     }
 }
