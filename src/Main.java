@@ -1,6 +1,4 @@
 import java.sql.*;
-
-
 public class Main {
     static final String DB_URL = "jdbc:postgresql://localhost:5432/gestion_cinema_db";
     static final String USER = "postgres";
