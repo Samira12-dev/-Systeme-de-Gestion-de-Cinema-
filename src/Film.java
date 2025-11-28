@@ -1,21 +1,54 @@
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Film {
     private int id;
-    private static int idcount=1;
     private  String title;
     private String category;
     private double duree;
     private List<Seance> seances;
 
-    public Film(int id, String title, String category, double duree) {
-        this.id = idcount++;
+    public Film(String title, String category, double duree) {
         this.title = title;
         this.category = category;
         this.duree = duree;
         this.seances = new ArrayList<>();
     }
+
+    public boolean addFilm(Connection con) {
+
+        try {
+            String sql = "INSERT INTO film (titre , categorie ,duree)" +
+                    "VALUES (?,?,?) ";
+            try( PreparedStatement pst = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
+                pst.setString(1, this.title);
+                pst.setString(2, this.category);
+                pst.setDouble(3, this.duree);
+
+                int rs = pst.executeUpdate();
+                if (rs > 0) {
+                    ResultSet generatKey = pst.getGeneratedKeys();
+                    if(generatKey.next()){
+                        this.id = generatKey.getInt(1);
+                    }
+                    return true;
+            }
+
+
+        }
+        }catch (SQLException e) {
+            System.err.println("ERROR: " + e.getMessage());
+        }
+
+        return false;
+    }
+
+
+
+
+
+
     public int getId() {
         return id;
     }
@@ -58,7 +91,6 @@ public class Film {
 
     public void addSeance(Seance s){
         seances.add(s);
-
     }
 
     public void afficher() {

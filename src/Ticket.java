@@ -8,8 +8,6 @@ public class Ticket {
     private Reservation reservation;
     private LocalDateTime dateEmission;
     private String paymentMethod;
-    private String qrCode;
-
     private static int counter = 1;
 
 public Ticket(double prix, Reservation reservation, String paymentMethod) {
@@ -18,12 +16,8 @@ public Ticket(double prix, Reservation reservation, String paymentMethod) {
         this.reservation = reservation;
         this.paymentMethod = paymentMethod;
         this.dateEmission = LocalDateTime.now();
-        this.qrCode = generateQRCode();
     }
 
-    private String generateQRCode() {
-        return UUID.randomUUID().toString();
-    }
     public int getNumeroTicket() {
         return numeroTicket;
     }
@@ -44,9 +38,7 @@ public Ticket(double prix, Reservation reservation, String paymentMethod) {
         return paymentMethod;
     }
 
-    public String getQrCode() {
-        return qrCode;
-    }
+
 
 
     public void printTicket() {
@@ -62,7 +54,7 @@ public Ticket(double prix, Reservation reservation, String paymentMethod) {
         System.out.println("Prix           : " + prix + " DH");
         System.out.println("Paiement       : " + paymentMethod);
         System.out.println("Date émission  : " + dateEmission);
-        System.out.println("QR Code        : " + qrCode);
+
         System.out.println("==========================================");
     }
 
@@ -74,7 +66,6 @@ public Ticket(double prix, Reservation reservation, String paymentMethod) {
                 ", reservation=" + reservation +
                 ", dateEmission=" + dateEmission +
                 ", paymentMethod='" + paymentMethod + '\'' +
-                ", qrCode='" + qrCode + '\'' +
                 '}';
     }
 }

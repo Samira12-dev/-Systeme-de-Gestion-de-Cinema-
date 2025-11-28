@@ -1,13 +1,13 @@
+import java.sql.*;
+
 public class Reservation {
- private  int id;
- private static int id_count=1;
+ private int id;
  private int seatNumber;
  private boolean pay;
  private Seance seance;
  private Spectateur spectateur;
 
-    public Reservation( int id, int seatNumber, boolean pay, Seance seance, Spectateur spectateur) {
-        this.id = id_count++;
+    public Reservation( int seatNumber, boolean pay, Seance seance, Spectateur spectateur) {
         this.seatNumber = seatNumber;
         this.pay = pay;
         this.seance = seance;
@@ -16,6 +16,36 @@ public class Reservation {
         seance.addReservation(this);
         spectateur.addReservation(this);
     }
+
+
+    public boolean addReservation(Connection con) {
+        try {
+            String sql = "INSERT INTO reservation (seatnumber,pay,seance_id,spectateur_id)" +
+                    "VALUES (?,?,?,?) ";
+            try( PreparedStatement pst = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
+
+                pst.setInt(1, this.seatNumber);
+                pst.setBoolean(2, this.pay);
+                pst.setInt(3, this.seance.getId());
+                pst.setInt(4, this.spectateur.getIdSpectateur());
+                int rs = pst.executeUpdate();
+                if (rs > 0) {
+                    ResultSet generatKey = pst.getGeneratedKeys();
+                    if(generatKey.next()){
+                        this.id = generatKey.getInt(1);
+                    }
+                    return true;
+                }
+
+            }
+        } catch (SQLException e) {
+            System.err.println("ERROR: " + e.getMessage());
+        }
+
+        return false;
+    }
+
+
 
     public int getId() {
         return id;
@@ -56,13 +86,22 @@ public class Reservation {
     public void setSpectateur(Spectateur spectateur) {
         this.spectateur = spectateur;
     }
-    public void afficher() {
-        System.out.println("Reservation ID: " + id);
-        System.out.println("Siège        : " + seatNumber);
-        System.out.println("Payé         : " + pay);
-        spectateur.afficher();
-        seance.afficher();
-    }
+//    public void afficher() {
+//        System.out.println("Reservation ID: " + id);
+//        System.out.println("Siège        : " + seatNumber);
+//        System.out.println("Payé         : " + pay);
+//        spectateur.afficher();
+//        seance.afficher();
+//    }
 
 
-}
+     @Override
+     public String toString() {
+         return "Reservation{" +
+                 "seatNumber=" + seatNumber +
+                 ", pay=" + pay +
+                 ", seance=" + seance +
+                 ", spectateur=" + spectateur +
+                 '}';
+     }
+ }

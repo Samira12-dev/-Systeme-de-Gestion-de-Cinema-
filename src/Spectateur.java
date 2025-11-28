@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.sql.*;
 
 public class Spectateur {
     private int idSpectateur;
@@ -8,10 +9,35 @@ public class Spectateur {
     private String email;
     private List<Reservation> reservations = new ArrayList<>();
 
-public Spectateur(int idSpectateur, String nom, String email) {
-        this.idSpectateur = idcounter++;
+public Spectateur( String nom, String email) {
+        this.idSpectateur = 1;
         this.nom = nom;
         this.email = email;
+    }
+
+
+    public boolean addSpectateur(Connection con) {
+
+        try {
+            String sql = "INSERT INTO spectateur (nom , email)" +
+                    "VALUES (?,?) ";
+            try( PreparedStatement pst = con.prepareStatement(sql)){
+                pst.setString(1, this.nom);
+                pst.setString(2, this.email);
+
+                int rs = pst.executeUpdate();
+
+                if (rs > 0) {
+                    return true;
+                }
+            }
+
+
+        } catch (SQLException e) {
+            System.err.println("ERROR: " + e.getMessage());
+        }
+
+        return false;
     }
 
 
@@ -42,7 +68,6 @@ public Spectateur(int idSpectateur, String nom, String email) {
     public List<Reservation> getReservations() {
         return reservations;
     }
-
     public  void addReservation(Reservation reserv){
         reservations.add(reserv);
     }
